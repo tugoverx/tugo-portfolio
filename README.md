@@ -68,3 +68,12 @@ Static HTML / CSS / vanilla JavaScript. No build step or paid dependencies. The 
 - Hover or keyboard focus pauses movement. Clicking a document retains the original full-size dialog.
 - On devices requesting reduced motion, the strip is stationary and swipeable instead.
 - Larger, better spaced cards with comfortable image cropping and a narrower focused viewing area.
+
+
+## V16 — Interactive project visuals
+
+- Added a bilingual, keyboard-accessible skills/project constellation that highlights technologies and opens the existing project case studies.
+- Added small local-only flashcard, focus-timer, and ranking interactions; they do not send or persist user input.
+- Added page-to-page screenshot reveal controls for the VIA ESG and Brillify homepage/interior-page screenshots. These are not presented as redesign before/after comparisons.
+- Added a documented 60% outreach-growth metric and context to the Mongolia–Taiwan route graphic.
+- Kept the site dependency-free and honored reduced-motion preferences for the new interactions.
