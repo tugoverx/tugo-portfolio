@@ -6,16 +6,40 @@
 (() => {
   'use strict';
   const region = document.getElementById('live-region');
-  if (!region) return;
-  const messages = { en: 'Language: English', mn: 'Хэл: Монгол' };
+  const cvPaths = {
+    en: 'assets/Tuguldur_CV_EN.pdf',
+    mn: 'assets/CV_Tuguldur_MN.pdf'
+  };
+  const cvLinks = document.querySelectorAll('.nav-cv, .hero-actions .action-secondary, .contact-cv');
+  const yearMetric = document.querySelector('.metric-tile[data-i18n-aria="aria_metric_years"]');
+  const yearText = '2019 - 2021';
   let announced = null;
+
+  function updateLanguage(lang) {
+    const selected = lang === 'mn' ? 'mn' : 'en';
+    cvLinks.forEach((link) => { link.href = cvPaths[selected]; });
+    document.querySelectorAll('.impact-story .glass-status, .metric-tile[data-i18n-aria="aria_metric_years"] b').forEach((date) => {
+      date.textContent = yearText;
+    });
+    document.querySelectorAll('.impact-story[data-tip], .impact-story[data-tip-mn]').forEach((story) => {
+      for (const key of ['tip', 'tipMn']) {
+        if (story.dataset[key]) story.dataset[key] = story.dataset[key].replace(/2019\s*[-–—]\s*(?:21|2021)/g, yearText);
+      }
+    });
+    if (yearMetric) {
+      yearMetric.setAttribute('aria-label', selected === 'mn' ? '2019 - 2021 нийгмийн ажил' : '2019 - 2021 Community service');
+    }
+  }
+
   const original = setLang;
   setLang = function (lang) {
     original(lang);
-    if (announced === language) return;
+    updateLanguage(language);
+    if (!region || announced === language) return;
     announced = language;
-    region.textContent = messages[language] || messages.en;
+    region.textContent = language === 'mn' ? 'Хэл: Монгол' : 'Language: English';
   };
+  updateLanguage(language);
 
   const marquee = document.getElementById('marquee');
   if (marquee) {
