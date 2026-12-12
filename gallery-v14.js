@@ -41,6 +41,14 @@
     }
     paint();
   }
+  const stop=()=>{
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;
+    lastTime=0;
+  };
+  const start=()=>{
+    if(!raf && !reduced.matches)raf=requestAnimationFrame(frame);
+  };
   function setHover(){pausedForHover=!!set.querySelector('.carousel-document:hover')}
   for(const card of cards){
     card.addEventListener('pointerenter',()=>{pausedForHover=true});
@@ -59,10 +67,14 @@
     const io=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting||false;lastTime=0;},{threshold:0.02});
     io.observe(gallery);
   }else visible=true;
-  reduced.addEventListener?.('change',()=>{offset=0;lastTime=0;paint()});
+  reduced.addEventListener?.('change',()=>{
+    offset=0;lastTime=0;paint();
+    if(reduced.matches)stop();
+    else start();
+  });
   window.addEventListener('resize',()=>{offset=0;lastTime=0;paint()},{passive:true});
   // Preserve document button focus/modal listeners while moving these exact nodes.
   paint();
-  raf=requestAnimationFrame(frame);
-  window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf)},{once:true});
+  start();
+  window.addEventListener('pagehide',stop,{once:true});
 })();
