@@ -8,14 +8,14 @@ A responsive, bilingual (English / Mongolian) portfolio built with static HTML, 
 2. Run `python -m http.server 8000`.
 3. Visit `http://localhost:8000/`.
 
-The hero video is bundled at `background-video/background.mp4` (about 9.1 MB). To replace it, overwrite that file with a silent, looping MP4 using the same path. The page also tries `background.mp4` beside `index.html`, then displays its animated gradient fallback if video playback is unavailable. Compress the video with a local tool such as FFmpeg or HandBrake (H.264, no audio, and a resolution/bitrate appropriate for a decorative background) before publishing.
+The hero video is bundled at `background-video/background.mp4` (about 9.1 MB), and its poster is `assets/portrait-new.webp`. The intro pin is limited to about 120vh; although the video element specifies `preload="none"`, the script starts playback on load, so the video still begins downloading immediately. The animated gradient remains the playback fallback. The current video still needs compression; FFmpeg was unavailable during this pass. A suitable starting point is `ffmpeg -i background-video/background.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 30 -preset slow -movflags +faststart background-video/background-optimized.mp4`, then replace the bundled file after checking quality and size.
 
 ## File structure
 
 - `index.html` — semantic page markup, static CV links, SEO metadata, and dialogs.
 - `styles.css` — all site styles, including the consolidated glass, polish, and document-gallery styling.
 - `main.js` — language selection, navigation, dialogs, image fallbacks, skill marquee, and motion behavior.
-- `assets/` — self-hosted site and project imagery, logos, CVs, and academic documents.
+- `assets/` — self-hosted site and project imagery, logos, CVs, academic documents, and the local fonts in `assets/fonts/`.
 - `background-video/background.mp4` — decorative hero video.
 
 Serve these files directly from any static host. There is no build or deployment step.
@@ -24,7 +24,7 @@ Serve these files directly from any static host. There is no build or deployment
 
 The site includes the owner's CV, diploma, scholarship records, certificates, and high-school transcript. These files are served publicly with the site. **Review or redact personal identifiers, grades, signatures, and document numbers before deployment.**
 
-The only browser-storage value used by the site is the selected language (`tugoLang` in local storage); it remains in the visitor's browser. No analytics or tracking code is included. Google Fonts are requested from Google; the Simple Icons SVGs are self-hosted. External project/contact links navigate to their respective sites.
+The only browser-storage value used by the site is the selected language (`tugoLang` in local storage); it remains in the visitor's browser. No analytics or tracking code is included. DM Sans and Space Grotesk are self-hosted WOFF2 variable fonts under the SIL Open Font License; their license texts are in `assets/fonts/`. The Simple Icons SVGs are also self-hosted. External project/contact links navigate to their respective sites.
 
 ## Asset notes
 
