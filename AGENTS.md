@@ -418,7 +418,7 @@ All localized text is data-attribute driven:
 
 ### Assets
 
-- `assets/color/*.svg` — locally hosted skill icons; selected remaining icons use `cdn.simpleicons.org` with monogram fallbacks.
+- `assets/color/*.svg` and `assets/icons/brands/*.svg` — self-hosted skill icons; brand-icon fallbacks remain in place.
 - `assets/credentials/` — credential PDFs + `.webp` previews.
 - `assets/sites/` — site screenshots (`esg.jpg`, `brillify.jpg`); `README.txt` there references a `scripts/capture-sites.mjs` Node script that is **not present** in this repo — treat it as historical.
 - `background-video/background.mp4` — hero background video (~9 MB) with a JS fallback when playback fails.

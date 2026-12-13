@@ -24,12 +24,14 @@ Serve these files directly from any static host. There is no build or deployment
 
 The site includes the owner's CV, diploma, scholarship records, certificates, and high-school transcript. These files are served publicly with the site. **Review or redact personal identifiers, grades, signatures, and document numbers before deployment.**
 
-The only browser-storage value used by the site is the selected language (`tugoLang` in local storage); it remains in the visitor's browser. No analytics or tracking code is included. Google Fonts and the remaining Simple Icons CDN images are requested from their providers, and external project/contact links navigate to their respective sites.
+The only browser-storage value used by the site is the selected language (`tugoLang` in local storage); it remains in the visitor's browser. No analytics or tracking code is included. Google Fonts are requested from Google; the Simple Icons SVGs are self-hosted. External project/contact links navigate to their respective sites.
 
 ## Asset notes
 
-- `assets/credentials/highschool-transcript.webp` is about 1.03 MB; consider re-encoding it while retaining legible text.
+- `assets/credentials/highschool-transcript.webp` is about 1.03 MB. A local quality-90 re-encode saved only about 2%, so the original remains unchanged; revisit if a better source or document-specific optimizer is available.
 - `assets/world-coast.svg` is about 269 KB and contains vector paths, not embedded raster data. Simplifying/minifying the SVG is optional.
+- The five local BRAT, Liquid Chrome, and MUST images use WebP replacements, reducing their combined size from about 2.39 MB to 308 KB (about 87%).
+- `assets/icons/brands/` contains self-hosted [Simple Icons](https://github.com/simple-icons/simple-icons) SVGs ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); the represented brand names and marks remain subject to their owners' trademark rights.
 - The oversized `taiwan-moe-clean.png`, `byatskhan-laa-clean.png`, `presidential-2100-clean.png`, `via-logo-clean.png`, and `azure-ai900-badge-clean.png` files are unreferenced source images; corresponding WebP assets are present in `assets/`. The page uses local optimized imagery instead of these PNG sources.
 
 ## Academic references
