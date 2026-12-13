@@ -157,7 +157,33 @@
             <p data-i18n="subtitle_projects">A selection of applications and interface work.
             </p>
           </div>
-          <div class="projects-grid">
+          <section aria-labelledby="constellation-title" class="project-constellation">
+<header class="constellation-heading"><div><p class="constellation-eyebrow" data-copy-en="A closer look" data-copy-mn="Дэлгэрэнгүй">A closer look</p><h3 id="constellation-title" data-copy-en="Skills meet projects" data-copy-mn="Ур чадвар ба төслүүд">Skills meet projects</h3></div><p data-copy-en="Choose a skill to trace where it appears. Open any project for its full case study." data-copy-mn="Ур чадварыг сонгож аль төсөлд ашигласныг хараарай. Төслийг нээж дэлгэрэнгүйтэй танилцана уу.">Choose a skill to trace where it appears. Open any project for its full case study.</p></header>
+<div aria-label="Filter project connections by skill" class="constellation-field" data-aria-en="Project connections. Choose a skill to highlight related projects." data-aria-mn="Төслүүдийн холбоос. Холбогдох төслүүдийг тодруулах ур чадварыг сонгоно уу." role="group">
+<svg aria-hidden="true" class="constellation-lines"></svg>
+<div aria-label="Skills" class="constellation-skills" data-aria-en="Skills" data-aria-mn="Ур чадвар">
+<button aria-pressed="true" class="constellation-node constellation-all" data-skill-filter="all" type="button"><span data-copy-en="All connections" data-copy-mn="Бүх холбоос">All connections</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="react" type="button"><span data-copy-en="React" data-copy-mn="React">React</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="ai" type="button"><span data-copy-en="AI integration" data-copy-mn="Хиймэл оюуны интеграц">AI integration</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="node" type="button"><span data-copy-en="Node.js" data-copy-mn="Node.js">Node.js</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="websockets" type="button"><span data-copy-en="WebSockets" data-copy-mn="WebSockets">WebSockets</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="css" type="button"><span data-copy-en="CSS / design" data-copy-mn="CSS / дизайн">CSS / design</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="javascript" type="button"><span data-copy-en="JavaScript" data-copy-mn="JavaScript">JavaScript</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="php" type="button"><span data-copy-en="PHP" data-copy-mn="PHP">PHP</span></button>
+<button aria-pressed="false" class="constellation-node" data-skill-filter="mysql" type="button"><span data-copy-en="MySQL" data-copy-mn="MySQL">MySQL</span></button>
+</div>
+<div aria-label="Projects" class="constellation-projects" data-aria-en="Projects" data-aria-mn="Төслүүд">
+<button class="constellation-project" data-connects="react ai" data-open-project="mind" data-project-node="mind" type="button"><span data-copy-en="AI learning" data-copy-mn="Хиймэл оюуны сургалт">AI learning</span><strong>MindDeck</strong></button>
+<button class="constellation-project" data-connects="node websockets" data-open-project="sigma" data-project-node="sigma" type="button"><span data-copy-en="Real-time app" data-copy-mn="Бодит цагийн апп">Real-time app</span><strong>SigmaTimer</strong></button>
+<button class="constellation-project" data-connects="css javascript" data-open-project="brat" data-project-node="brat" type="button"><span data-copy-en="Spotify extension" data-copy-mn="Spotify өргөтгөл">Spotify extension</span><strong>BRAT/STAGE</strong></button>
+<button class="constellation-project" data-connects="css" data-open-project="liquid" data-project-node="liquid" type="button"><span data-copy-en="Spotify theme" data-copy-mn="Spotify загвар">Spotify theme</span><strong>Liquid Chrome</strong></button>
+<button class="constellation-project" data-connects="react javascript" data-open-project="weather" data-project-node="weather" type="button"><span data-copy-en="Chrome extension" data-copy-mn="Chrome өргөтгөл">Chrome extension</span><strong>Tugo's Weather</strong></button>
+<button class="constellation-project" data-connects="php mysql" data-open-project="thing" data-project-node="thing" type="button"><span data-copy-en="Ranking platform" data-copy-mn="Эрэмбэлэх платформ">Ranking platform</span><strong>ThingRanker</strong></button>
+</div>
+</div>
+<p class="constellation-note" data-copy-en="Each connection reflects a technology used in the project." data-copy-mn="Холбоос бүр тухайн төсөлд ашигласан технологийг харуулна.">Each connection reflects a technology used in the project.</p>
+</section>
+<div class="projects-grid">
             <article class="project-card reveal depth-reactive glass-surface" data-project="mind"><button class="project-trigger interactive" data-i18n-aria="aria_project_mind" data-open-project="mind" type="button">
                 <div class="project-art project-mind glass-visual">
                   <div class="project-status glass-status" data-status="mind"><i></i><span class="status-label" data-status-kind="live">LIVE</span></div><img alt="Actual MindDeck interface screenshot" loading="lazy" src="assets/minddeck-home.webp" width="1561" height="853"/><span class="project-corner">↗</span>

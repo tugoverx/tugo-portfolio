@@ -30,8 +30,7 @@ The only browser-storage value used by the site is the selected language (`tugoL
 
 - `assets/credentials/highschool-transcript.webp` is about 1.03 MB; consider re-encoding it while retaining legible text.
 - `assets/world-coast.svg` is about 269 KB and contains vector paths, not embedded raster data. Simplifying/minifying the SVG is optional.
-- Existing WebP equivalents are used for the hero portrait, VIA logo, and Byatskhan Laa emblem. Other original clean PNG files remain in the asset folder as unreferenced source files.
-- The repository does not contain `visual-v16.js` / `visual-v16.css` or the flashcard, 25-minute timer, ranking, or constellation demos mentioned in earlier task notes; no behavior was invented for absent components.
+- The oversized `taiwan-moe-clean.png`, `byatskhan-laa-clean.png`, `presidential-2100-clean.png`, `via-logo-clean.png`, and `azure-ai900-badge-clean.png` files are unreferenced source images; corresponding WebP assets are present in `assets/`. The page uses local optimized imagery instead of these PNG sources.
 
 ## Academic references
 
@@ -39,3 +38,11 @@ The only browser-storage value used by the site is the selected language (`tugoL
 - [Mongolian University of Science and Technology](https://must.edu.mn/en/) and [International Business program](https://sm.must.edu.mn/en/page/159).
 
 Program descriptions summarize published curricula; they are not claims that every course was individually completed.
+
+## V16 — Interactive project visuals
+
+- Added a bilingual, keyboard-accessible skills/project constellation that highlights technologies and opens the existing project case studies.
+- Added small local-only flashcard, focus-timer, and ranking interactions; they do not send or persist user input.
+- Added page-to-page screenshot reveal controls for the VIA ESG and Brillify homepage/interior-page screenshots. These are not presented as redesign before/after comparisons.
+- Added a documented 60% outreach-growth metric and context to the Mongolia–Taiwan route graphic.
+- The V16 interactions are consolidated into `main.js` and `styles.css`; no versioned patch files are loaded.
