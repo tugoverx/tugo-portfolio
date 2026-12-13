@@ -74,8 +74,8 @@ const dictionary = {
 const projects={
  mind:{title:'MindDeck',category:{en:'AI learning platform',mn:'Хиймэл оюунд суурилсан сургалтын систем'},summary:{en:'AI-powered flashcard generation from study material, with review tools and user accounts. Tested with more than 30 students and professors.',mn:'Сургалтын материалаас хиймэл оюунаар давтлагын карт үүсгэж, суралцах явцыг удирдах веб платформ. 30 гаруй оюутан, багшийн оролцоотой туршсан.'},images:['assets/minddeck-home.webp','assets/minddeck-deck.webp'],tags:['React','AI integration','Full stack'],live:'https://minddeck-smoky.vercel.app/',code:'https://github.com/tugoverx/MindDeck'},
  sigma:{title:'SigmaTimer',category:{en:'Real-time web app',mn:'Бодит цагийн веб хэрэглүүр'},summary:{en:'Cross-device Pomodoro timer built with Node.js and WebSockets. Session state synchronizes between connected clients.',mn:'Node.js, WebSockets ашиглан төхөөрөмжүүдийн хооронд ажлын хугацаа, төлөвийг бодит цагт уялдуулдаг Помодоро таймер.'},images:[],tags:['Node.js','WebSockets','State synchronization'],live:null,code:'https://github.com/sigmatimer'},
- brat:{title:'BRAT/STAGE',category:{en:'Spotify extension',mn:'Spotify өргөтгөл'},summary:{en:'Immersive fullscreen lyrics, typography and playback controls for Spicetify and SpotiKit.',mn:'Spicetify болон SpotiKit-д зориулсан бүтэн дэлгэцийн дууны үг, хөдөлгөөнт хэвлэлийн дизайн, тоглуулах удирдлага бүхий өргөтгөл.'},images:['https://raw.githubusercontent.com/tugoverx/brat-stage-spicetify/main/screenshots/real-spotify-session.png','https://raw.githubusercontent.com/tugoverx/brat-stage-spicetify/main/screenshots/settings-themes.png'],tags:['JavaScript','Spicetify','SpotiKit'],live:'https://spotikit.com/install/Tuguldurs526/brat-stage-spicetify',code:'https://github.com/tugoverx/brat-stage-spicetify'},
- liquid:{title:'Liquid Chrome',category:{en:'Spotify theme',mn:'Spotify интерфэйсийн загвар'},summary:{en:'Customizable metallic and glass surfaces for Spicetify, including a live appearance editor.',mn:'Spicetify-д зориулсан металл болон шилэн гадаргуутай, харагдах байдлыг шууд тохируулах боломж бүхий интерфэйсийн загвар.'},images:['https://raw.githubusercontent.com/tugoverx/liquid-glass-spicetify/main/screenshots/desktop.png','https://raw.githubusercontent.com/tugoverx/liquid-glass-spicetify/main/screenshots/studio.png'],tags:['CSS','JavaScript','Spicetify'],live:null,code:'https://github.com/tugoverx/liquid-glass-spicetify'},
+ brat:{title:'BRAT/STAGE',category:{en:'Spotify extension',mn:'Spotify өргөтгөл'},summary:{en:'Immersive fullscreen lyrics, typography and playback controls for Spicetify and SpotiKit.',mn:'Spicetify болон SpotiKit-д зориулсан бүтэн дэлгэцийн дууны үг, хөдөлгөөнт хэвлэлийн дизайн, тоглуулах удирдлага бүхий өргөтгөл.'},images:['assets/brat-session.png','assets/brat-settings-themes.png'],tags:['JavaScript','Spicetify','SpotiKit'],live:'https://spotikit.com/install/Tuguldurs526/brat-stage-spicetify',code:'https://github.com/tugoverx/brat-stage-spicetify'},
+ liquid:{title:'Liquid Chrome',category:{en:'Spotify theme',mn:'Spotify интерфэйсийн загвар'},summary:{en:'Customizable metallic and glass surfaces for Spicetify, including a live appearance editor.',mn:'Spicetify-д зориулсан металл болон шилэн гадаргуутай, харагдах байдлыг шууд тохируулах боломж бүхий интерфэйсийн загвар.'},images:['assets/liquid-chrome-desktop.png','assets/liquid-chrome-studio.png'],tags:['CSS','JavaScript','Spicetify'],live:null,code:'https://github.com/tugoverx/liquid-glass-spicetify'},
  weather:{title:"Tugo's Weather",category:{en:'Chrome extension',mn:'Chrome өргөтгөл'},summary:{en:'Privacy-first weather extension with current conditions, a five-day forecast and local storage.',mn:'Одоогийн цаг агаар, тав хоногийн урьдчилсан мэдээ, төхөөрөмж дээр хадгалах тохиргоотой, хувийн мэдээллийн нууцлалд төвлөрсөн Chrome өргөтгөл.'},images:['assets/weather-screenshot.webp'],tags:['TypeScript','React','Manifest V3'],live:'https://chromewebstore.google.com/detail/tugos-weather-app/kelfigfhomnnebheemdoobjedlcbohfa',code:null},
  thing:{title:'ThingRanker',category:{en:'Pairwise ranking app',mn:'Хослуулан эрэмбэлэх систем'},summary:{en:'A ranking platform using pairwise comparisons and Bayesian/Elo-style scoring, built with PHP and MySQL.',mn:'Хос сонголтыг харьцуулан Bayesian/Elo төрлийн онооны загвараар эрэмбэлдэг PHP, MySQL-д суурилсан систем.'},images:['assets/thingranker-home.webp','assets/thingranker-compare.webp','assets/thingranker-ratings.webp'],tags:['PHP','MySQL','Pairwise ranking'],live:'http://ranker.jacklucksack.com/',code:'https://github.com/Spheroman/ThingRanker'}
 };
@@ -102,6 +102,23 @@ documents.highschool={name:{en:'12-year General Education Transcript · Mongolia
 documents.presceremony={name:{en:'Presidential Scholarship Ceremony · 2022',mn:'Ерөнхийлөгчийн тэтгэлэг гардуулах ёслол · 2022'},image:'assets/credentials/presidential-ceremony.webp',file:'assets/credentials/presidential-ceremony.webp',info:'https://president.mn/39229/'};
 const $=(q,root=document)=>root.querySelector(q);
 const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement))return;
+ if(img.dataset.fallback&&!img.dataset.fallbackApplied){
+  img.dataset.fallbackApplied='true';
+  img.src=img.dataset.fallback;
+  return;
+ }
+ if(img.closest('.project-art')){
+  img.classList.add('load-error');
+  return;
+ }
+ const iconGroup=img.closest('.skill-tag, .marquee-logo');
+ if(!iconGroup)return;
+ if(new URL(img.src,document.baseURI).origin===location.origin)img.style.display='none';
+ else{img.parentElement?.classList.add('icon-unavailable');img.remove();}
+},true);
 // Site images prefer locally captured screenshots. A WordPress mShots URL is an online fallback.
 $$('.website-capture').forEach(img=>{
  let triedRemote=false;
@@ -112,7 +129,7 @@ $$('.website-capture').forEach(img=>{
    else img.classList.add('load-error');
  });
 });
-function setLang(lang){language=lang==='mn'?'mn':'en';document.documentElement.lang=language;$$('[data-i18n]').forEach(el=>{const value=dictionary[language][el.dataset.i18n];if(value!==undefined)el.textContent=value;});$$('[data-i18n-aria]').forEach(el=>{const value=dictionary[language][el.dataset.i18nAria];if(value!==undefined)el.setAttribute('aria-label',value);});$$('[data-i18n-alt]').forEach(el=>{const value=dictionary[language][el.dataset.i18nAlt];if(value!==undefined)el.setAttribute('alt',value);});$$('[data-copy-en]').forEach(el=>{el.textContent=el.dataset[language==='mn'?'copyMn':'copyEn'];});$$('[data-lang]').forEach(btn=>{const selected=btn.dataset.lang===language;btn.setAttribute('aria-pressed',String(selected));btn.classList.toggle('is-current',selected)}); try{localStorage.setItem('tugoLang',language)}catch(e){} }
+function setLang(lang){language=lang==='mn'?'mn':'en';document.documentElement.lang=language;$$('[data-i18n]').forEach(el=>{const value=dictionary[language][el.dataset.i18n];if(value!==undefined)el.textContent=value;});$$('[data-i18n-aria]').forEach(el=>{const value=dictionary[language][el.dataset.i18nAria];if(value!==undefined)el.setAttribute('aria-label',value);});$$('[data-i18n-alt]').forEach(el=>{const value=dictionary[language][el.dataset.i18nAlt];if(value!==undefined)el.setAttribute('alt',value);});$$('[data-copy-en]').forEach(el=>{el.textContent=el.dataset[language==='mn'?'copyMn':'copyEn'];});$$('[data-lang]').forEach(btn=>{const selected=btn.dataset.lang===language;btn.setAttribute('aria-pressed',String(selected));btn.classList.toggle('is-current',selected)});try{localStorage.setItem('tugoLang',language)}catch(e){}document.dispatchEvent(new CustomEvent('tugo:langchange',{detail:{language}}));}
 $$('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>setLang(btn.dataset.lang)));
 try{setLang(localStorage.getItem('tugoLang')||'en')}catch(e){setLang('en')}
 
@@ -173,7 +190,42 @@ window.addEventListener('scroll',hideTip,{passive:true});
 
 // Shared modal system, separated by project ID. Modal state is reset for every selection.
 const detail=$('#detail-modal'),modalTitle=$('#modal-title'),modalKick=$('#modal-kicker'),modalDesc=$('#modal-description'),modalTags=$('#modal-tags'),modalGallery=$('#modal-gallery'),modalLinks=$('#modal-links');
-function showModal(dialog){hideTip();if(typeof dialog.showModal==='function'){dialog.showModal()}else{dialog.setAttribute('open','')}}
+const modalTriggers=new WeakMap();
+function showModal(dialog){
+ hideTip();
+ modalTriggers.set(dialog,document.activeElement);
+ if(typeof dialog.showModal==='function')dialog.showModal();
+ else dialog.setAttribute('open','');
+ const initialFocus=dialog.querySelector('[autofocus],button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+ if(initialFocus)initialFocus.focus();
+}
+function registerDialog(dialog){
+ dialog.addEventListener('cancel',event=>{event.preventDefault();dialog.close()});
+ dialog.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+   event.preventDefault();
+   if(typeof dialog.close==='function')dialog.close();
+   else{
+    dialog.removeAttribute('open');
+    dialog.dispatchEvent(new Event('close'));
+   }
+   return;
+  }
+  if(event.key!=='Tab')return;
+  const focusable=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
+  if(!focusable.length){event.preventDefault();return}
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus()}
+  else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus()}
+ });
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>{
+  hideTip();
+  const trigger=modalTriggers.get(dialog);
+  modalTriggers.delete(dialog);
+  if(trigger instanceof HTMLElement&&trigger.isConnected)trigger.focus();
+ });
+}
 function addExternal(label,url){if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';modalLinks.appendChild(a)}
 let currentProjectId=null;
 function renderProject(id){const p=projects[id];if(!p)return;modalTitle.textContent=p.title;modalKick.textContent=p.category[language];modalDesc.textContent=p.summary[language];modalTags.replaceChildren();p.tags.forEach(t=>{const tag=document.createElement('span');tag.textContent=t;modalTags.appendChild(tag)});modalLinks.replaceChildren();addExternal(language==='mn'?'Вебсайт / суулгах':'Live / install',p.live);addExternal('GitHub',p.code);modalGallery.replaceChildren();if(p.images.length){p.images.forEach((path,index)=>{const im=document.createElement('img');im.src=path;im.alt=p.title+' screenshot '+(index+1);im.loading='lazy';im.addEventListener('error',()=>{im.remove();if(!modalGallery.children.length)galleryFallback()}, {once:true});im.addEventListener('click',()=>window.open(path,'_blank','noopener,noreferrer'));modalGallery.appendChild(im)})}else{galleryFallback()}}
@@ -184,11 +236,12 @@ $$('[data-close-modal]').forEach(btn=>btn.addEventListener('click',()=>detail.cl
 
 const docModal=$('#document-modal'),docTitle=$('#document-title'),docImg=$('#document-image'),docLink=$('#document-download');
 let currentDocKey=null;
-function renderDocument(key){const doc=documents[key];if(!doc)return;docTitle.textContent=doc.name[language];docImg.src=doc.image;docImg.alt=doc.name[language];docLink.href=doc.file;const isPdf=doc.file.toLowerCase().endsWith('.pdf');docLink.textContent=language==='mn'?(isPdf?'Бүтэн файл нээх ↗':'Бүтэн зураг харах ↗'):(isPdf?'Open full file ↗':'View full image ↗');const infoLink=$('#document-info');if(/^https?:\/\//i.test(doc.info)){infoLink.href=doc.info;infoLink.hidden=false;infoLink.textContent=language==='mn'?'Дэлгэрэнгүй ↗':'Program details ↗'}else{infoLink.hidden=true}}
+const documentImageSizes={diploma:[1400,989],pres:[1408,2048],moe:[1449,2047],ai900:[1200,928],highschool:[2047,1449],presceremony:[1220,1593]};
+function renderDocument(key){const doc=documents[key];if(!doc)return;docTitle.textContent=doc.name[language];docImg.src=doc.image;docImg.alt=doc.name[language];[docImg.width,docImg.height]=documentImageSizes[key]||[docImg.naturalWidth,docImg.naturalHeight];docLink.href=doc.file;const isPdf=doc.file.toLowerCase().endsWith('.pdf');docLink.textContent=language==='mn'?(isPdf?'Бүтэн файл нээх ↗':'Бүтэн зураг харах ↗'):(isPdf?'Open full file ↗':'View full image ↗');const infoLink=$('#document-info');if(/^https?:\/\//i.test(doc.info)){infoLink.href=doc.info;infoLink.hidden=false;infoLink.textContent=language==='mn'?'Дэлгэрэнгүй ↗':'Program details ↗'}else{infoLink.hidden=true}}
 function openDocument(key){const doc=documents[key];if(!doc)return;currentDocKey=key;renderDocument(key);showModal(docModal)}
 $$('[data-open-doc]').forEach(btn=>btn.addEventListener('click',()=>openDocument(btn.dataset.openDoc)));
 $$('[data-close-doc]').forEach(btn=>btn.addEventListener('click',()=>docModal.close()));
-for(const d of [detail,docModal]){d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{hideTip()})}
+for(const d of [detail,docModal])registerDialog(d);
 
 // User-supplied video is optional. If absent, CSS artwork fills the stage gracefully.
 // Reduced motion replaces the immersive scroller with a static readable introduction.
@@ -211,7 +264,7 @@ $$('[data-open-site]').forEach(button=>button.addEventListener('click',()=>{curr
 $('#site-prev').addEventListener('click',()=>{currentSlide=(currentSlide-1+caseSources[currentCase].length)%caseSources[currentCase].length;renderCaseModal();});
 $('#site-next').addEventListener('click',()=>{currentSlide=(currentSlide+1)%caseSources[currentCase].length;renderCaseModal();});
 $('#site-modal-close').addEventListener('click',()=>siteDialog.close());
-siteDialog.addEventListener('click',e=>{if(e.target===siteDialog)siteDialog.close()});
+registerDialog(siteDialog);
 // Video diagnostics: if background.mp4 is missing, gracefully leave the gradient.
 // For single-file demo, place background.mp4 beside the downloaded HTML file.
 
@@ -254,21 +307,18 @@ if(!reduced.matches){
 }
 
 
-// V10 localized hero title, published badge copy, and a marquee that mirrors the technical-skills section.
+// V10 localized hero title and a marquee that mirrors the technical-skills section.
 const heroTitleEl=document.getElementById('hero-title');
-const originalSetLangV10=setLang;
-setLang=function(lang){
-  originalSetLangV10(lang);
+function updateLanguageDependentContent(lang){
   if(heroTitleEl){
-    heroTitleEl.innerHTML=dictionary[language].hero_name_html||'TUGULDUR<br><em>SAKHIYA.</em>';
+    heroTitleEl.innerHTML=dictionary[lang].hero_name_html||'TUGULDUR<br><em>SAKHIYA.</em>';
   }
-  const liquidStatus=document.querySelector('.project-art.project-liquid .project-status');
-  if(liquidStatus) liquidStatus.lastChild.textContent = language==='mn' ? 'НИЙТЛЭГДСЭН' : 'PUBLISHED';
-  const liveLinkText=language==='mn'?'Шууд үзэх / суулгах':'Live / install';
-  const detailLink=document.querySelector('#modal-links a');
-  if(detailLink&&detailLink.textContent.includes('install')) detailLink.textContent=liveLinkText+' ↗';
-};
-setLang(language);
+  if(detail.open&&currentProjectId)renderProject(currentProjectId);
+  if(docModal.open&&currentDocKey)renderDocument(currentDocKey);
+  if(siteDialog.open)renderCaseModal();
+}
+document.addEventListener('tugo:langchange',event=>updateLanguageDependentContent(event.detail.language));
+updateLanguageDependentContent(language);
 
 function buildSkillMarquee(){
   const marquee=document.querySelector('#marquee .marquee-track');
@@ -279,18 +329,24 @@ function buildSkillMarquee(){
   for(let setIndex=0; setIndex<2; setIndex++){
     const set=document.createElement('div');
     set.className='marquee-set seamless-set';
+    if(setIndex>0)set.setAttribute('aria-hidden','true');
     sourceSkills.forEach((skill,idx)=>{
       const logo=document.createElement('a');
       logo.className='marquee-logo tip-target';
+      if(setIndex>0)logo.tabIndex=-1;
       logo.href=skill.href || '#';
       if(skill.target) logo.target=skill.target;
       if(skill.rel) logo.rel=skill.rel;
       logo.dataset.tip=skill.querySelector('span:last-child')?.textContent?.trim() || skill.textContent.trim();
       logo.dataset.tipMn=logo.dataset.tip;
-      const icon=(skill.querySelector('img')?.cloneNode(true)) || null;
       const fallback=skill.querySelector('.skill-brand-fallback')?.cloneNode(true) || null;
-      if(icon){icon.removeAttribute('loading'); logo.appendChild(icon);}
-      else if(fallback){fallback.classList.add('marquee-fallback'); logo.appendChild(fallback);}
+      const icon=skill.querySelector('img')?.cloneNode(true) || null;
+      if(fallback){
+        const fallbackIcon=fallback.querySelector('img');
+        fallback.classList.add('marquee-fallback');
+        if(fallbackIcon)fallbackIcon.removeAttribute('loading');
+        logo.appendChild(fallback);
+      }else if(icon){icon.removeAttribute('loading');logo.appendChild(icon);}
       const text=document.createElement('span');
       text.textContent=skill.querySelector('span:last-child')?.textContent?.trim() || skill.textContent.trim();
       logo.appendChild(text);
@@ -337,21 +393,225 @@ dictionary.mn.quote_attribution='— САХЪЯА ТӨГӨЛДӨР';
   if(!link) return;
   const apply=()=>{link.childNodes[0].textContent = (language==='mn' ? 'Ерөнхийлөгчийн тэтгэлэг гардуулах ёслолын зураг ' : 'Presidential scholarship ceremony photo ');};
   apply();
-  const original=setLang;
-  setLang=function(lang){ original(lang); apply(); };
-  setLang(language);
+  document.addEventListener('tugo:langchange',apply);
 })();
 
-// Re-render whichever modal is open when the language changes, so its dynamic
-// content (title, summary, tags, links, captions) stays in the selected language.
-(function localizeOpenModals(){
-  const original=setLang;
-  setLang=function(lang){
-    original(lang);
-    if(detail.open&&currentProjectId)renderProject(currentProjectId);
-    if(docModal.open&&currentDocKey)renderDocument(currentDocKey);
-    if(siteDialog.open)renderCaseModal();
+
+
+
+/* TUGO.DEV V12 / glass nav and archive enhancement.
+   The entire archive auto-scrolls via CSS, duplicated twice for a mathematically seamless loop.
+   Controls are document buttons; hovering/focusing the rail freezes the animation in-place. */
+(() => {
+  'use strict';
+  const nav=document.querySelector('.site-nav');
+  if (nav){
+    let ticking=false;
+    const update=()=>{ ticking=false; nav.classList.toggle('v12-scrolled',window.scrollY>80); };
+    const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+    window.addEventListener('scroll',queue,{passive:true});
+    update();
+  }
+  const carousel=document.querySelector('#documents-carousel');
+  if(!carousel)return;
+  const track=carousel.querySelector('.documents-carousel-track');
+  if(!track)return;
+  // V11 binds click handlers only to elements present at parse time. All V12 items
+  // are pre-rendered before main.js executes, so original modal logic is retained.
+  // Allow animation to resume after the mouse leaves, without resetting its progress.
+  // aria-hidden cloned cards are intentionally excluded from the tab order while
+  // remaining mouse-clickable, as in the user's infinite-logo slider reference.
+  carousel.addEventListener('mouseenter',()=>carousel.classList.add('glass-hovered'));
+  carousel.addEventListener('mouseleave',()=>carousel.classList.remove('glass-hovered'));
+})();
+
+/* V13 targeted fixes. No dependencies; preserves V12 behavior elsewhere. */
+(() => {
+ 'use strict';
+ // Status translation, including all five badges instead of only Liquid Chrome.
+ const statuses=[...document.querySelectorAll('.project-status[data-status]')];
+ function localizeStatuses(){
+   const isMn=document.documentElement.lang==='mn';
+   for(const badge of statuses){
+     const label=badge.querySelector('.status-label');
+     if(!label)continue;
+     const status=label.dataset.statusKind;
+     label.textContent=status==='live'?(isMn?'ҮЙЛЧИЛГЭЭНД':'LIVE'):(isMn?'НИЙТЛЭГДСЭН':'PUBLISHED');
+     badge.setAttribute('aria-label',label.textContent);
+   }
+ }
+ localizeStatuses();
+ document.addEventListener('tugo:langchange',()=>{localizeStatuses();queueFitQuote()});
+
+ // Quote: fit on one line at desktop widths and scale down slightly if needed.
+ const quote=document.querySelector('.one-line-quote');
+ function fitQuote(){
+   if(!quote)return;
+   quote.style.fontSize=''; quote.style.whiteSpace='nowrap';
+   const base=parseFloat(getComputedStyle(quote).fontSize)||38;
+   let size=base;
+   const min=window.innerWidth<550?12:20;
+   while(size>min && quote.scrollWidth>quote.clientWidth+1){size-=1;quote.style.fontSize=size+'px';}
+   if(quote.scrollWidth>quote.clientWidth+1 && window.innerWidth<380){
+     quote.style.whiteSpace='normal';quote.style.fontSize='17px';
+   }
+ }
+ fitQuote();
+ let fitFrame=0;
+ function queueFitQuote(){
+   if(fitFrame)return;
+   fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitQuote()});
+ }
+ window.addEventListener('resize',queueFitQuote,{passive:true});
+ if(document.fonts?.ready) document.fonts.ready.then(queueFitQuote);
+
+ // The archive rail recycles its five original document nodes.
+})();
+
+/* TUGO.DEV V14 — single-instance, seamless looping document rail.
+ * No cloned documents: recycle original DOM nodes and compensate the translation
+ * by precisely the removed card width plus gap for a visually seamless wrap.
+ */
+(() => {
+  'use strict';
+  const gallery=document.getElementById('documents-carousel');
+  const viewport=gallery?.querySelector('.documents-carousel-viewport');
+  const track=document.getElementById('documents-carousel-track');
+  const set=track?.querySelector('.document-single-set');
+  if(!gallery || !viewport || !track || !set)return;
+  const cards=[...set.children].filter(el=>el.matches('.carousel-document'));
+  if(cards.length<2 || new Set(cards.map(el=>el.dataset.openDoc)).size!==cards.length)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const dialog=document.getElementById('document-modal');
+  let visible=false;
+  let pausedForHover=false;
+  let pausedForFocus=false;
+  let pressed=false;
+  let offset=0;
+  let lastTime=0;
+  let raf=0;
+  const speed=36; // px/second: readable while browsing, smoothly continuous.
+  const gap=()=>parseFloat(getComputedStyle(set).columnGap)||0;
+  const shouldPause=()=>reduced.matches||!visible||document.hidden||pausedForHover||pausedForFocus||pressed||!!dialog?.open;
+  const paint=()=>{if(reduced.matches){track.style.removeProperty('transform');return}track.style.transform=`translate3d(${-offset.toFixed(3)}px,0,0)`};
+  function frame(now){
+    raf=0;
+    if(shouldPause()){lastTime=0;return}
+    const dt=lastTime?Math.min(55,now-lastTime):0;
+    lastTime=now;
+    offset+=speed*dt/1000;
+    let safeguard=0;
+    let first=set.firstElementChild;
+    while(first && safeguard++ < cards.length){
+      const distance=first.getBoundingClientRect().width+gap();
+      if(!(distance>0) || offset<distance)break;
+      offset-=distance;
+      set.appendChild(first);
+      first=set.firstElementChild;
+    }
+    paint();
+    raf=requestAnimationFrame(frame);
+  }
+  const stop=()=>{
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;
+    lastTime=0;
   };
+  const start=()=>{
+    if(!raf&&!shouldPause())raf=requestAnimationFrame(frame);
+  };
+  const sync=()=>{if(shouldPause())stop();else start()};
+  function setHover(){pausedForHover=!!set.querySelector('.carousel-document:hover');sync()}
+  for(const card of cards){
+    card.addEventListener('pointerenter',()=>{pausedForHover=true;sync()});
+    card.addEventListener('pointerleave',()=>{requestAnimationFrame(setHover)});
+    card.addEventListener('focus',()=>{pausedForFocus=true;sync()});
+    card.addEventListener('blur',()=>{pausedForFocus=set.contains(document.activeElement);sync()});
+  }
+  viewport.addEventListener('pointerleave',()=>{pausedForHover=false;sync()});
+  viewport.addEventListener('focusout',()=>{queueMicrotask(()=>{pausedForFocus=set.contains(document.activeElement);sync()})});
+  // Mobile readers can hold their finger to pause the rail before selecting a card.
+  viewport.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'){pressed=true;sync()}},{passive:true});
+  window.addEventListener('pointerup',()=>{pressed=false;sync()},{passive:true});
+  window.addEventListener('pointercancel',()=>{pressed=false;sync()},{passive:true});
+  window.addEventListener('blur',()=>{pressed=false;sync()});
+  document.addEventListener('visibilitychange',sync);
+  dialog?.addEventListener('close',sync);
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting||false;lastTime=0;sync();},{threshold:0.02});
+    io.observe(gallery);
+  }else visible=true;
+  const motionChange=()=>{
+    offset=0;lastTime=0;paint();
+    sync();
+  };
+  if(reduced.addEventListener)reduced.addEventListener('change',motionChange);
+  else reduced.addListener(motionChange);
+  window.addEventListener('resize',()=>{offset=0;lastTime=0;paint()},{passive:true});
+  // Preserve document button focus/modal listeners while moving these exact nodes.
+  paint();
+  sync();
+  window.addEventListener('pagehide',stop,{once:true});
 })();
 
+/* TUGO.DEV V15 — screen-reader announcements and accessibility utilities.
+* Subscribes to the shared language event and announces language switches through
+ * a visually-hidden live region. The carousel has no user-facing pause control
+ * (it pauses implicitly on hover/focus/dialog), so only language is announced.
+ */
+(() => {
+  'use strict';
+  const region = document.getElementById('live-region');
+  const yearMetric = document.querySelector('.metric-tile[data-i18n-aria="aria_metric_years"]');
+  const yearText = '2019 - 2021';
+  let announced = null;
 
+  function updateLanguage(lang) {
+    const selected = lang === 'mn' ? 'mn' : 'en';
+    document.querySelectorAll('.impact-story .glass-status, .metric-tile[data-i18n-aria="aria_metric_years"] b').forEach((date) => {
+      date.textContent = yearText;
+    });
+    document.querySelectorAll('.impact-story[data-tip], .impact-story[data-tip-mn]').forEach((story) => {
+      for (const key of ['tip', 'tipMn']) {
+        if (story.dataset[key]) story.dataset[key] = story.dataset[key].replace(/2019\s*[-–—]\s*(?:21|2021)/g, yearText);
+      }
+    });
+    if (yearMetric) {
+      yearMetric.setAttribute('aria-label', selected === 'mn' ? '2019 - 2021 нийгмийн ажил' : '2019 - 2021 Community service');
+    }
+  }
+
+  updateLanguage(language);
+  document.addEventListener('tugo:langchange',event=>{
+    const selected=event.detail.language;
+    updateLanguage(selected);
+    if(!region||announced===selected)return;
+    announced=selected;
+    region.textContent=selected==='mn'?'Хэл: Монгол':'Language: English';
+  });
+
+  const marquee = document.getElementById('marquee');
+  if (marquee) {
+    marquee.setAttribute('role', 'region');
+    const duplicate = marquee.querySelector('.marquee-set:nth-child(2)');
+    if (duplicate) {
+      duplicate.setAttribute('aria-hidden', 'true');
+      duplicate.querySelectorAll('a, button, [tabindex]').forEach((item) => {
+        item.setAttribute('tabindex', '-1');
+      });
+    }
+  }
+
+  // main.js adds these reveal targets after its initial observer is created.
+  if ('IntersectionObserver' in window && document.documentElement.classList.contains('js-animate')) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.reveal:not(.visible)').forEach((element) => observer.observe(element));
+  }
+})();

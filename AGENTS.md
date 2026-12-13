@@ -404,23 +404,9 @@ A personal portfolio website for Tuguldur Sakhiya — a **pure static site** wit
 
 ## Architecture
 
-### Single-page, layered-file design
+### Single-page, consolidated-file design
 
-`index.html` is the only page. Styles and scripts are loaded in a strict, chronological "version stack" order — later layers intentionally override earlier ones:
-
-**CSS load order (in `index.html`):**
-1. `styles.css` — base stylesheet (~672 lines). `:root` custom properties, layout, typography, responsive breakpoints, reduced-motion handling. Versioned sections (V8+) are appended chronologically at the bottom.
-2. `glass-v12.css` — V12 glass/aurora design system (`--v12-*` vars, frosted nav/dialogs, `backdrop-filter` with `@supports not` fallback, `prefers-reduced-transparency` support).
-3. `polish-v13.css` — V13 focused fixes; heavy use of `!important` overrides (e.g. CV button contrast).
-4. `gallery-v14.css` — V14 documents carousel; rules are scoped to `#documents-carousel` with mask-image edge fades.
-
-**JS load order (in `index.html`):**
-1. `main.js` — core behavior, dependency-free: i18n dictionary + `setLang`, video fallback, tooltip, modals, carousel controls, pointer-depth effects.
-2. `glass-v12.js` — IIFE: nav scroll state class.
-3. `polish-v13.js` — IIFE: badge localization, chained/wrapped `setLang`.
-4. `gallery-v14.js` — IIFE: seamless 5-node carousel rail.
-
-The layering is deliberate: **do not move old rules into `styles.css` and do not delete version files.** Fix bugs in the newest layer that introduced the behavior, or add a new versioned layer following the same pattern.
+`index.html` is the only page. It loads one stylesheet (`styles.css`) and one deferred script (`main.js`). These files contain the former versioned design and interaction layers in their original cascade/execution order. Keep the site static: do not introduce a build step, framework, or package manager.
 
 ### Bilingual content (EN/MN)
 
@@ -428,25 +414,25 @@ All localized text is data-attribute driven:
 - `data-i18n="key"` — looks up a key in the dictionary in `main.js`.
 - `data-copy-en` / `data-copy-mn` — inline copy for copy-to-clipboard buttons.
 
-`setLang()` in `main.js` applies the dictionary; the selected language persists in `localStorage` under `tugoLang`. Later JS modules extend localization by wrapping/chaining `setLang` or listening for `[data-lang]` clicks — preserve that chaining pattern (never replace `window.setLang` outright without calling the previous implementation).
+`setLang()` in `main.js` applies the dictionary, persists the selected language in `localStorage` under `tugoLang`, and dispatches `tugo:langchange`. Language-dependent behavior subscribes to this event; keep one `setLang()` implementation and do not monkey-patch it.
 
 ### Assets
 
-- `assets/color/*.svg` — 13 skill icons (preferred over CDN); `index.html` falls back to `cdn.simpleicons.org` and then to monogram tiles.
+- `assets/color/*.svg` — locally hosted skill icons; selected remaining icons use `cdn.simpleicons.org` with monogram fallbacks.
 - `assets/credentials/` — credential PDFs + `.webp` previews.
 - `assets/sites/` — site screenshots (`esg.jpg`, `brillify.jpg`); `README.txt` there references a `scripts/capture-sites.mjs` Node script that is **not present** in this repo — treat it as historical.
 - `background-video/background.mp4` — hero background video (~9 MB) with a JS fallback when playback fails.
-- Root-level: logos, portraits, badges, `Tuguldur_Sakhiya_CV.pdf`, `Azure_AI_Fundamentals_Certificate.pdf`, favicon, `tugo-mark.svg`.
+- Root-level: logos, portraits, badges, favicon, `tugo-mark.svg`, and locally hosted project screenshots.
 
-External dependencies: Google Fonts (`DM Sans`, `Space Grotesk`) via `<link rel="preconnect">`. Nothing else is fetched at runtime except the optional simpleicons CDN.
+External requests: Google Fonts (`DM Sans`, `Space Grotesk`) and selected Simple Icons CDN images. Other site and project imagery is self-hosted.
 
 ## Coding conventions
 
-- **CSS:** compact one-rule-per-line style in `styles.css`; section banner comments (`/* ===== V8 … ===== */`); design tokens live in `:root` (`--bg`, `--panel`, `--accent`, `--mint`, `--peach`, `--violet`, `--radius`, `--wide`, `--ease`). Breakpoints: 1900 / 1150 / 1100 / 800 / 550 px. New version layers use their own namespaced variables (e.g. `--v12-*`).
-- **JS:** every version module is an IIFE with `'use strict';` and a version banner comment. No modules, no imports, no globals beyond what existing code exposes (`window.setLang` is chained, not replaced).
-- **Accessibility:** gate all motion behind `prefers-reduced-motion` (and `prefers-reduced-transparency` in V12); duplicate marquee tracks get `aria-hidden="true"` and `tabIndex="-1"`; content must be visible without JS via the `js-animate` class pattern (JS adds the class, CSS only hides `.js-animate` elements before reveal).
+- **CSS:** styles live in `styles.css`; section banner comments and design tokens live in `:root` (`--bg`, `--panel`, `--accent`, `--mint`, `--peach`, `--violet`, `--radius`, `--wide`, `--ease`). Breakpoints: 1900 / 1150 / 1100 / 800 / 550 px. Preserve reduced-motion and transparency fallbacks.
+- **JS:** behavior lives in `main.js`, using plain browser APIs and IIFEs where useful. No modules, imports, or dependencies.
+- **Accessibility:** respect `prefers-reduced-motion` and reduced-transparency fallbacks; the document rail becomes a static, swipeable gallery when reduced motion is enabled. Duplicate skill-marquee sets get `aria-hidden="true"` and `tabIndex="-1"`; content must remain visible without JS.
 - **HTML:** semantic sections with IDs (`#education`, `#documents-carousel`, …); modals use `<dialog>`; i18n via data attributes only — never hardcode English strings that need translation.
-- Keep changes consistent with the surrounding version-stack style: append a new `v15` CSS/JS pair if you're adding a feature, and add it to the load order in `index.html` after the existing layers.
+- Keep changes in the consolidated `styles.css` and `main.js`; do not recreate version-suffixed patch files.
 
 ## Important files
 
@@ -454,11 +440,8 @@ External dependencies: Google Fonts (`DM Sans`, `Space Grotesk`) via `<link rel=
 |---|---|
 | `index.html` | Only page; defines stylesheet/script load order, i18n attributes, modals, skill tags |
 | `main.js` | Core JS: i18n dictionary, `setLang`, video fallback, tooltip, modals, carousel, pointer effects |
-| `styles.css` | Base styles + appended versioned sections (V8+) |
-| `glass-v12.css` / `glass-v12.js` | V12 glass system + nav scroll state |
-| `polish-v13.css` / `polish-v13.js` | V13 fixes + badge localization |
-| `gallery-v14.css` / `gallery-v14.js` | V14 documents carousel |
-| `README.md` | Run instructions and version history (V11–V14) |
+| `styles.css` | Consolidated base and former patch styles |
+| `README.md` | Run instructions, privacy note, and asset guidance |
 | `assets/` | Icons, credentials, site screenshots |
 | `background-video/background.mp4` | Hero background video |
 
@@ -478,18 +461,18 @@ Any static file server works (`npx serve`, VS Code Live Server, etc.). After edi
 
 There is no automated test suite. Verify changes manually:
 
-1. **Load order sanity:** confirm the page renders with all four CSS layers and four JS scripts loaded (no 404s in the browser console).
+1. **Load order sanity:** confirm the page renders with `styles.css` and deferred `main.js` loaded (no missing local assets or browser errors).
 2. **Language toggle:** switch EN ⇄ MN; confirm all `data-i18n` text changes, reload the page, and confirm the choice persists via `localStorage` (`tugoLang`).
-3. **Reduced motion:** enable "reduce motion" in OS/browser settings; carousels/animations must stop and the documents rail must become a swipeable gallery.
+3. **Reduced motion:** enable "reduce motion" in OS/browser settings; the documents rail must stop and become a swipeable gallery.
 4. **No-JS fallback:** disable JavaScript; content must remain visible (no blank sections hidden by `.js-animate`).
 5. **Responsive check:** test widths around 1900, 1150, 1100, 800, and 550 px.
-6. **Carousel:** pause/resume toggle, modal open pauses the rail (`body:has(#document-modal[open])`), certificate links open the correct PDFs.
+6. **Document rail:** confirm it pauses on hover/focus and while its modal is open; verify certificate links open the correct files.
 7. **Video fallback:** block/kill `background.mp4` playback and confirm the fallback shows.
 8. **Console cleanliness:** zero errors expected; CDN icon fallbacks may log network warnings offline — acceptable.
 
 ## Do not
 
 - Don't add npm/bundlers/frameworks or restructure into `src/`.
-- Don't merge versioned CSS/JS layers back into base files.
+- Don't recreate version-suffixed CSS/JS patch files; keep changes in the consolidated files.
 - Don't hardcode untranslated strings where `data-i18n` belongs.
 - Don't remove `prefers-reduced-motion` guards or `aria-hidden` on duplicate tracks.
