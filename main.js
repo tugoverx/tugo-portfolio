@@ -14,7 +14,6 @@ const dictionary = {
     tku_name:'Tamkang University',tku_degree:'Bachelor of Engineering · Computer Science and Information Engineering',
     must_name:'Mongolian University of Science and Technology',must_major:'International Business Management · one academic year',
     credential_heading:'Diplomas, scholarships & certificates',credential_note:'Original documents. Select any image to view it full size.',
-    certification_heading:'Professional certifications',cert_azure:'Azure AI Fundamentals (AI-900)',cert_azure_date:'Issued December 20, 2025',cert_datacamp_ai:'AI Fundamentals Certificate',cert_datacamp_data:'Data Literacy Certificate',cert_datacamp_date:'Certified December 12, 2026',cert_view:'View certificate ↗',
     heading_skills:'Technical skills',subtitle_skills:'Languages, frameworks, services and tools.',
     category_languages:'Languages',category_frontend:'Front-end',category_backend:'Back-end',category_tools:'Tools',
     contact_title:'Get in touch.',back_top:'Back to top',
@@ -30,8 +29,8 @@ const dictionary = {
     aria_case_brillify_expand:'Expand Brillify screenshots',aria_case_brillify_group:'Brillify screenshots',aria_case_brillify_home:'View Brillify homepage',aria_case_brillify_interior:'View Brillify interior page',
     aria_metric_people:'200+ People reached',aria_metric_volunteers:'30–45 Active volunteers',aria_metric_years:'2019-2021 Community service',
     aria_project_mind:'View MindDeck case study',aria_project_sigma:'View SigmaTimer case study',aria_project_brat:'View BRAT/STAGE case study',aria_project_liquid:'View Liquid Chrome case study',aria_project_weather:"View Tugo's Weather case study",aria_project_thing:'View ThingRanker case study',
-    aria_carousel_region:'Five original documents and awards, automatically scrolling. Hover or focus a document to pause, select to enlarge.',aria_carousel_track:'Original academic documents and awards',
-    aria_doc_diploma:'View Bachelor of Engineering · 2026',aria_doc_pres:'View Presidential Scholarship · 2022',aria_doc_moe:'View Taiwan MOE Scholarship · 2022',aria_doc_highschool:'View 12-year school transcript · 2021',aria_doc_ai900:'View Azure AI Fundamentals · 2025',
+    aria_carousel_region:'Seven original documents, awards, and certificates, automatically scrolling. Hover or focus a document to pause, select to enlarge.',aria_carousel_track:'Original academic documents, awards, and certificates',
+    aria_doc_diploma:'View Bachelor of Engineering · 2026',aria_doc_pres:'View Presidential Scholarship · 2022',aria_doc_moe:'View Taiwan MOE Scholarship · 2022',aria_doc_highschool:'View 12-year school transcript · 2021',aria_doc_ai900:'View Azure AI Fundamentals · 2025',aria_doc_datacamp_ai:'View DataCamp AI Fundamentals · 2026',aria_doc_datacamp_data:'View DataCamp Data Literacy · 2026',
     aria_map:'Animated connection from Ulaanbaatar, Mongolia to Taipei, Taiwan',
     aria_site_close:'Close website screenshots',aria_site_prev:'Previous screenshot',aria_site_next:'Next screenshot',aria_doc_close:'Close document',aria_detail_close:'Close dialog',
     alt_site_image:'Production website screenshot',alt_doc_image:'Selected document preview',alt_portrait:'Tuguldur Sakhiya in formal clothing, black-and-white cutout portrait',alt_case_esg:'Actual VIA ESG homepage, captured by Tuguldur',alt_case_brillify:'Actual Brillify homepage, captured by Tuguldur'
@@ -50,7 +49,6 @@ const dictionary = {
     tku_name:'Тамкан их сургууль',tku_degree:'Инженерийн бакалавр · Компьютерын шинжлэх ухаан, мэдээллийн инженерчлэл',
     must_name:'Шинжлэх ухаан, технологийн их сургууль',must_major:'Олон улсын бизнесийн менежмент · нэг хичээлийн жил',
     credential_heading:'Диплом, тэтгэлэг, гэрчилгээ',credential_note:'Баримт бичгийг томруулан үзэхийн тулд зураг дээр дарна уу.',
-    certification_heading:'Мэргэжлийн гэрчилгээ',cert_azure:'Azure AI Fundamentals (AI-900)',cert_azure_date:'2025 оны 12-р сарын 20-нд олгосон',cert_datacamp_ai:'Хиймэл оюуны суурь ойлголтын гэрчилгээ',cert_datacamp_data:'Өгөгдлийн бичиг үсгийн гэрчилгээ',cert_datacamp_date:'2026 оны 12-р сарын 12-нд баталгаажсан',cert_view:'Гэрчилгээг харах ↗',
     heading_skills:'Техникийн ур чадвар',subtitle_skills:'Програмчлалын хэл, фреймворк, үйлчилгээ, хөгжүүлэлтийн хэрэгслүүд.',
     category_languages:'Програмчлалын хэл',category_frontend:'Фронтенд',category_backend:'Бэкенд',category_tools:'Хэрэгслүүд',
     contact_title:'Холбоо барих',back_top:'Эхэнд очих',
@@ -66,8 +64,8 @@ const dictionary = {
     aria_case_brillify_expand:'Brillify-ийн дэлгэцийн зургуудыг томруулах',aria_case_brillify_group:'Brillify-ийн зургууд',aria_case_brillify_home:'Brillify-ийн нүүр хуудсыг үзэх',aria_case_brillify_interior:'Brillify-ийн дотоод хуудсыг үзэх',
     aria_metric_people:'200+ хүрсэн хүмүүс',aria_metric_volunteers:'30–45 идэвхтэй гишүүд',aria_metric_years:'2019-2021 нийгмийн ажил',
     aria_project_mind:'MindDeck-ийн тохиолдлын судалгааг үзэх',aria_project_sigma:'SigmaTimer-ийн тохиолдлын судалгааг үзэх',aria_project_brat:'BRAT/STAGE-ийн тохиолдлын судалгааг үзэх',aria_project_liquid:'Liquid Chrome-ийн тохиолдлын судалгааг үзэх',aria_project_weather:'Tugo-ийн цаг агаарын тохиолдлын судалгааг үзэх',aria_project_thing:'ThingRanker-ийн тохиолдлын судалгааг үзэх',
-    aria_carousel_region:'Таван анхны баримт бичиг, шагнал, автомат гүйлгэгдэнэ. Томруулахын тулд зурган дээр хүрэх эсвэл сонгох уу.',aria_carousel_track:'Анхны боловсролын баримт бичиг, шагнал',
-    aria_doc_diploma:'Инженерийн бакалаврын диплом · 2026',aria_doc_pres:'Төрийн тэргүүний тэтгэлэг · 2022',aria_doc_moe:'Тайванийн ЗХУ-ын тэтгэлэг · 2022',aria_doc_highschool:'12 жилийн сургуулийн дүгнэлт · 2021',aria_doc_ai900:'Azure AI Fundamentals · 2025',
+    aria_carousel_region:'Долоон боловсролын баримт бичиг, шагнал, гэрчилгээ автоматаар гүйлгэнэ. Түр зогсоохын тулд хүрэх буюу фокуслана уу; сонгож томруулна уу.',aria_carousel_track:'Боловсролын баримт бичиг, шагнал, гэрчилгээ',
+    aria_doc_diploma:'Инженерийн бакалаврын диплом · 2026',aria_doc_pres:'Төрийн тэргүүний тэтгэлэг · 2022',aria_doc_moe:'Тайванийн ЗХУ-ын тэтгэлэг · 2022',aria_doc_highschool:'12 жилийн сургуулийн дүгнэлт · 2021',aria_doc_ai900:'Azure AI Fundamentals · 2025',aria_doc_datacamp_ai:'DataCamp · Хиймэл оюуны суурь ойлголт · 2026',aria_doc_datacamp_data:'DataCamp · Өгөгдлийн бичиг үсэг · 2026',
     aria_map:'Улаанбаатар, Монголоос Тайбэй, Тайвань хүрэх хөдөлгөөнт холболт',
     aria_site_close:'Вэб зургуудыг хаах',aria_site_prev:'Өмнөх зураг',aria_site_next:'Дараагийн зураг',aria_doc_close:'Баримт бичгийг хаах',aria_detail_close:'Диалогийг хаах',
     alt_site_image:'Бикедийн вэб сайтын зураг',alt_doc_image:'Сонгосон баримт бичгийн зураг',alt_portrait:'Тугулдур Сахьяагийн формал хувцаст хар цагаан зурган дүр',alt_case_esg:'Тугулдурын авсан VIA ESG-ийн жинхэнэ нүүр хуудас',alt_case_brillify:'Тугулдурын авсан Brillify-ийн жинхэнэ нүүр хуудас'
@@ -85,7 +83,9 @@ const documents={
  diploma:{name:{en:'Bachelor of Engineering · Tamkang University',mn:'Инженерийн бакалаврын диплом · Тамкан их сургууль'},image:'assets/credentials/diploma-preview.webp',file:'assets/credentials/Bachelor_Engineering_Diploma.pdf',info:'https://english.tku.edu.tw/'},
  pres:{name:{en:'Presidential Scholarship 2100 · Mongolia',mn:'Монгол Улсын Ерөнхийлөгчийн илгээлт – 2100'},image:'assets/presidential-document.webp',file:'assets/credentials/Presidential_Scholarship_Award.webp',info:'https://president.mn/39229/'},
  moe:{name:{en:'Taiwan Ministry of Education Scholarship',mn:'Тайванийн Боловсролын яамны тэтгэлэг'},image:'assets/taiwan-document.webp',file:'assets/credentials/Taiwan_MOE_Award.webp',info:'https://english.moe.gov.tw/cp-24-16833-23C09-1.html'},
- ai900:{name:{en:'Microsoft Certified · Azure AI Fundamentals',mn:'Microsoft Certified · Azure AI Fundamentals гэрчилгээ'},image:'assets/azure-ai900-certificate.png',file:'assets/credentials/Microsoft_AI900_Certificate.pdf',info:'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/'}
+ ai900:{name:{en:'Microsoft Certified · Azure AI Fundamentals',mn:'Microsoft Certified · Azure AI Fundamentals гэрчилгээ'},image:'assets/azure-ai900-certificate.png',file:'assets/credentials/Microsoft_AI900_Certificate.pdf',info:'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/'},
+ datacampAI:{name:{en:'DataCamp · AI Fundamentals · December 12, 2026',mn:'DataCamp · Хиймэл оюуны суурь ойлголт · 2026 оны 12-р сарын 12'},image:'assets/credentials/datacamp-ai-fundamentals-preview.svg',file:'assets/credentials/AIF0023385916362.pdf'},
+ datacampData:{name:{en:'DataCamp · Data Literacy · December 12, 2026',mn:'DataCamp · Өгөгдлийн бичиг үсэг · 2026 оны 12-р сарын 12'},image:'assets/credentials/datacamp-data-literacy-preview.svg',file:'assets/credentials/DL0032928021533.pdf'}
 };
 let language='en';
 
@@ -238,7 +238,7 @@ $$('[data-close-modal]').forEach(btn=>btn.addEventListener('click',()=>detail.cl
 
 const docModal=$('#document-modal'),docTitle=$('#document-title'),docImg=$('#document-image'),docLink=$('#document-download');
 let currentDocKey=null;
-const documentImageSizes={diploma:[1400,989],pres:[1408,2048],moe:[1449,2047],ai900:[1200,928],highschool:[2047,1449],presceremony:[1220,1593]};
+const documentImageSizes={diploma:[1400,989],pres:[1408,2048],moe:[1449,2047],ai900:[1200,928],highschool:[2047,1449],presceremony:[1220,1593],datacampAI:[1100,633],datacampData:[1100,633]};
 function renderDocument(key){const doc=documents[key];if(!doc)return;docTitle.textContent=doc.name[language];docImg.src=doc.image;docImg.alt=doc.name[language];[docImg.width,docImg.height]=documentImageSizes[key]||[docImg.naturalWidth,docImg.naturalHeight];docLink.href=doc.file;const isPdf=doc.file.toLowerCase().endsWith('.pdf');docLink.textContent=language==='mn'?(isPdf?'Бүтэн файл нээх ↗':'Бүтэн зураг харах ↗'):(isPdf?'Open full file ↗':'View full image ↗');const infoLink=$('#document-info');if(/^https?:\/\//i.test(doc.info)){infoLink.href=doc.info;infoLink.hidden=false;infoLink.textContent=language==='mn'?'Дэлгэрэнгүй ↗':'Program details ↗'}else{infoLink.hidden=true}}
 function openDocument(key){const doc=documents[key];if(!doc)return;currentDocKey=key;renderDocument(key);showModal(docModal)}
 $$('[data-open-doc]').forEach(btn=>btn.addEventListener('click',()=>openDocument(btn.dataset.openDoc)));
