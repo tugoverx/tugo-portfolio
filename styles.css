@@ -97,6 +97,9 @@ html{scroll-behavior:smooth}body{overflow-x:clip}
 .impact-metrics span{flex:1;min-width:0}.impact-metrics b{display:block;font:600 clamp(22px,2.2vw,37px) 'Space Grotesk';letter-spacing:-.05em;color:#f0f0ff}.impact-metrics small{display:block;margin-top:5px;font-size:12px;color:var(--sub)}
 /* Case-study status badges: only externally live or actually published apps */
 .project-status{position:absolute;z-index:3;top:17px;left:17px;display:flex;gap:8px;align-items:center;border-radius:999px;padding:9px 12px;background:rgba(7,19,35,.8);color:#d9ffed;font-size:11px;font-weight:800;letter-spacing:.09em;border:1px solid #d0ffee44;}
+.weather-install-highlight{position:absolute;z-index:2;left:16px;bottom:16px;display:grid;gap:3px;max-width:calc(100% - 32px);padding:11px 14px;border:1px solid #d7efff45;border-radius:15px;background:#071729d9;box-shadow:0 10px 30px #04102177;backdrop-filter:blur(12px)}
+.weather-install-highlight strong{font:700 clamp(20px,1.8vw,28px)/1 'Space Grotesk';letter-spacing:-.06em;color:#d9f4ff}
+.weather-install-highlight small{font-size:10px;line-height:1.35;color:#bfd0de}
 .project-status[data-status=brat],.project-status[data-status=weather]{color:#dfd7ff;border-color:#ae9dfb66}.project-status i{height:7px;width:7px;background:#7dfac2;border-radius:50%;box-shadow:0 0 12px #63edaa}
 .project-status[data-status=brat] i,.project-status[data-status=weather] i{background:#aa9bff;box-shadow:0 0 12px #aa9bff}
 /* Document hierarchy */
@@ -110,6 +113,13 @@ html{scroll-behavior:smooth}body{overflow-x:clip}
 .credential-subgroup .document-card{background:linear-gradient(135deg,#1b3048,#19273f);border-color:#c5d5fa26;transition:transform .4s,border-color .3s,box-shadow .3s}
 .credential-subgroup .document-card:hover{transform:translateY(-4px);border-color:#ad9bf979;box-shadow:0 16px 50px #050e1b77}
 .credential-subgroup .document-caption strong{font-size:clamp(13px,1vw,17px)}
+.certification-section{margin-top:clamp(30px,4vw,58px)}
+.certification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.certification-card{min-width:0;padding:clamp(19px,2vw,28px);border:1px solid #c5d5fa26;border-radius:19px;background:linear-gradient(145deg,#1b3048,#19273f)}
+.certification-provider{display:inline-flex;align-items:center;min-height:28px;padding:5px 10px;border:1px solid #c5d5fa30;border-radius:999px;color:#c9d8e8;font-size:11px;font-weight:750;letter-spacing:.04em}
+.certification-card h5{margin:18px 0 0;font-size:clamp(17px,1.4vw,22px);line-height:1.3;letter-spacing:-.035em}
+@media(max-width:800px){.certification-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.certification-grid{grid-template-columns:1fr}.weather-install-highlight{left:10px;bottom:10px;padding:9px 11px}.weather-install-highlight small{font-size:9px}}
 /* Bigger, more complete, but non-inflated technical stack */
 .skills-v8{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .skills-v8 .skill-column{padding:clamp(20px,2vw,32px);background:linear-gradient(145deg,#1a2a42,#142237);border:1px solid #d9d4ff22;transition:transform .4s,border-color .3s,box-shadow .4s}
